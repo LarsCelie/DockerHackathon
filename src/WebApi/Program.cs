@@ -1,6 +1,5 @@
-using DockerHackathon.Core.Infrastructure;
+using DockerHackathon.Core.Application.Todos;
 using DockerHackathon.Core.Todos.Infrastructure;
-using DockerHackathon.WebApi.Todos;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

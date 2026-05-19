@@ -1,11 +1,12 @@
-﻿using DockerHackathon.WebApi.Todos.Endpoints;
-namespace DockerHackathon.WebApi.Todos;
+﻿using DockerHackathon.Core.Application.Todos.Endpoints;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Routing;
+namespace DockerHackathon.Core.Application.Todos;
 public static class TodoModule
 {
     public static void MapTodoEndpoints(this IEndpointRouteBuilder app)
     {
         app.MapGroup("/todos")
-            .WithTags("Todos")
             .MapGetTodosEndpoint()
             .MapGetTodoByIdEndpoint()
             .MapCreateTodoEndpoint()
