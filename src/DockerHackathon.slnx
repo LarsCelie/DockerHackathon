@@ -5,6 +5,7 @@
     <File Path="NuGet.Config" />
   </Folder>
   <Project Path="AppHost/AppHost.csproj" />
+  <Project Path="Migrations/Migrations.csproj" />
   <Project Path="ServiceDefaults/ServiceDefaults.csproj" />
   <Project Path="WebApp/WebApp.csproj" />
 </Solution>

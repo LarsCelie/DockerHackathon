@@ -1,5 +1,17 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddProject<Projects.WebApp>("webapp");
+var postgres = builder.AddPostgres("postgres")
+    .WithDataVolume();
+
+var appdb = postgres.AddDatabase("appdb");
+
+var migrations = builder.AddProject<Projects.Migrations>("migrations")
+    .WithReference(appdb)
+    .WaitFor(appdb);
+
+builder.AddProject<Projects.WebApp>("webapp")
+    .WithReference(appdb)
+    .WaitFor(appdb)
+    .WaitForCompletion(migrations);
 
 builder.Build().Run();

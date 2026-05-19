@@ -1,6 +1,17 @@
+using Microsoft.EntityFrameworkCore;
+using WebApp.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
+
+var connectionString = builder.Configuration.GetConnectionString("appdb")
+    ?? "Host=localhost;Port=5432;Database=appdb;Username=postgres;Password=postgres";
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
+builder.EnrichNpgsqlDbContext<AppDbContext>();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
