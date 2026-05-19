@@ -15,4 +15,8 @@
       <None Remove="Dockerfile" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\DockerHackathon.ServiceDefaults\DockerHackathon.ServiceDefaults.csproj" />
+    </ItemGroup>
+
 </Project>
