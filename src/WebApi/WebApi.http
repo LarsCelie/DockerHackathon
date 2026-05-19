@@ -1,0 +1,31 @@
+@WebApi_HostAddress = http://localhost:5083
+@TodoId = 1
+
+### Create a todo item
+POST {{WebApi_HostAddress}}/todos/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Buy milk"
+}
+
+###
+
+### Get all todo items
+GET {{WebApi_HostAddress}}/todos/
+Accept: application/json
+
+###
+
+### Get a single todo item by id
+GET {{WebApi_HostAddress}}/todos/{{TodoId}}
+Accept: application/json
+
+###
+
+### Mark todo item as completed
+PUT {{WebApi_HostAddress}}/todos/{{TodoId}}/complete
+Accept: application/json
+
+###
