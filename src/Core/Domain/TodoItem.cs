@@ -1,4 +1,4 @@
-namespace WebApp.Data;
+namespace DockerHackathon.Core.Domain;
 
 public sealed class TodoItem
 {

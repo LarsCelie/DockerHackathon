@@ -3,7 +3,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace DockerHackathon.WebApp.Data.Migrations
+namespace DockerHackathon.Core.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

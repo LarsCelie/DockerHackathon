@@ -1,6 +1,7 @@
+using DockerHackathon.Core.Domain;
 using Microsoft.EntityFrameworkCore;
 
-namespace WebApp.Data;
+namespace DockerHackathon.Core.Infrastructure;
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {

@@ -4,11 +4,10 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using WebApp.Data;
 
 #nullable disable
 
-namespace DockerHackathon.WebApp.Data.Migrations
+namespace DockerHackathon.Core.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20260519113807_InitialCreate")]
@@ -24,7 +23,7 @@ namespace DockerHackathon.WebApp.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("WebApp.Data.TodoItem", b =>
+            modelBuilder.Entity("WebApi.Data.TodoItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

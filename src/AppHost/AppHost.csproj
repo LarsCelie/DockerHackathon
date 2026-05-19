@@ -1,7 +1,7 @@
 <Project Sdk="Aspire.AppHost.Sdk/13.3.3">
 
   <ItemGroup>
-    <ProjectReference Include="..\WebApp\WebApp.csproj" />
+    <ProjectReference Include="..\WebApi\WebApi.csproj" />
     <ProjectReference Include="..\Migrations\Migrations.csproj" />
   </ItemGroup>
 

@@ -9,7 +9,7 @@ var migrations = builder.AddProject<Projects.Migrations>("migrations")
     .WithReference(appdb)
     .WaitFor(appdb);
 
-builder.AddProject<Projects.WebApp>("webapp")
+builder.AddProject<Projects.WebApi>("webapi")
     .WithReference(appdb)
     .WaitFor(appdb)
     .WaitForCompletion(migrations);
