@@ -12,6 +12,14 @@ var migrations = builder.AddProject<Projects.Migrations>("migrations")
 builder.AddProject<Projects.WebApi>("webapi")
     .WithReference(appdb)
     .WaitFor(appdb)
-    .WaitForCompletion(migrations);
+    .WaitForCompletion(migrations)
+    .WithUrlForEndpoint(
+        "http",
+        _ => new ResourceUrlAnnotation
+        {
+            Url = "/scalar",
+            DisplayText = "Scalar",
+            DisplayLocation = UrlDisplayLocation.SummaryAndDetails
+        });
 
 builder.Build().Run();
