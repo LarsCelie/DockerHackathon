@@ -2,7 +2,8 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
-namespace DockerHackathon.Core.Application.Todos.Endpoints;
+
+namespace DockerHackathon.Core.Todos.Application.Endpoints;
 public static class CompleteTodoEndpoint
 {
     public static RouteGroupBuilder MapCompleteTodoEndpoint(this RouteGroupBuilder group)

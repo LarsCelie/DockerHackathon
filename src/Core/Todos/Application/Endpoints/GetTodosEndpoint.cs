@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
 
-namespace DockerHackathon.Core.Application.Todos.Endpoints;
+namespace DockerHackathon.Core.Todos.Application.Endpoints;
 
 public static class GetTodosEndpoint
 {
