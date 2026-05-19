@@ -1,4 +1,5 @@
 using DockerHackathon.Core.Infrastructure;
+using DockerHackathon.Core.Todos.Infrastructure;
 using DockerHackathon.WebApi.Todos;
 using Microsoft.EntityFrameworkCore;
 

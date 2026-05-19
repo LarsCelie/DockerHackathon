@@ -1,5 +1,6 @@
-﻿using DockerHackathon.Core.Domain;
-using DockerHackathon.Core.Infrastructure;
+﻿using DockerHackathon.Core.Infrastructure;
+using DockerHackathon.Core.Todos.Infrastructure;
+
 namespace DockerHackathon.WebApi.Todos.Endpoints;
 public static class GetTodoByIdEndpoint
 {

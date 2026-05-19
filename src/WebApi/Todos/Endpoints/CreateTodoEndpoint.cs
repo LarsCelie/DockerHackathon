@@ -1,5 +1,6 @@
-﻿using DockerHackathon.Core.Domain;
-using DockerHackathon.Core.Infrastructure;
+﻿using DockerHackathon.Core.Infrastructure;
+using DockerHackathon.Core.Todos.Domain;
+using DockerHackathon.Core.Todos.Infrastructure;
 
 namespace DockerHackathon.WebApi.Todos.Endpoints;
 
