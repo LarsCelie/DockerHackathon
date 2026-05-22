@@ -1,27 +1,28 @@
-﻿FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env  
-  
-# Add the Private NuGet source.  
-## Install the Credential Provider to configure access to the Private NuGet source.  
-RUN wget -qO- https://aka.ms/install-artifacts-credprovider.sh | bash  
-  
-# Copy files.  
-WORKDIR /app  
-COPY . ./  
-  
-# Restore and build project.  
-WORKDIR /app/Application  
-RUN --mount=type=secret,id=artifacts_token \
-ARTIFACTS_ACCESS_TOKEN="$(cat /run/secrets/artifacts_token)" && \
-export VSS_NUGET_EXTERNAL_FEED_ENDPOINTS="{ \
-    \"endpointCredentials\":[{ \
-      \"endpoint\":\"https://pkgs.dev.azure.com/company/_packaging/feedname/nuget/v3/index.json\", \
-      \"password\":\"${ARTIFACTS_ACCESS_TOKEN}\"}]}" \
-&& dotnet restore \
-&& dotnet publish -c Release --no-restore -o out
-  
-# Build runtime image.  
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
-USER $APP_UID
+﻿FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+#USER $APP_UID
 WORKDIR /app
-COPY --from=build-env /app/Application/out .
+EXPOSE 8080
+EXPOSE 8081
+
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src
+COPY ["WebApi/WebApi.csproj", "WebApi/"]
+COPY ["Core/Core.csproj", "Core/"]
+COPY ["ServiceDefaults/ServiceDefaults.csproj", "ServiceDefaults/"]
+COPY ["Directory.Build.props", "./"]
+COPY ["Directory.Packages.props", "./"]
+COPY ["NuGet.Config", "./"]
+RUN dotnet restore "WebApi/WebApi.csproj"
+COPY . .
+WORKDIR "/src/WebApi"
+RUN dotnet build "./WebApi.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "./WebApi.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "WebApi.dll"]
