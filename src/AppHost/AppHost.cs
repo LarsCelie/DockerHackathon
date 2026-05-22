@@ -9,10 +9,13 @@ var migrations = builder.AddProject<Projects.Migrations>("migrations")
     .WithReference(appdb)
     .WaitFor(appdb);
 
-builder.AddProject<Projects.WebApi>("webapi")
+builder.AddContainer("webapi", "webapi")
+    .WithDockerfile("..", "WebApi/Dockerfile")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
     .WithReference(appdb)
     .WaitFor(appdb)
     .WaitForCompletion(migrations)
+    .WithHttpEndpoint(targetPort: 8080, name: "http")
     .WithUrlForEndpoint(
         "http",
         _ => new ResourceUrlAnnotation
